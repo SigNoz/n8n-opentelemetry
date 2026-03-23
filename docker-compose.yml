@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  n8n-poller:
+    build: .
+    container_name: n8n-execution-poller
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      # Persist cursor file so polling continues from last execution after restart
+      - ./data:/app/data
+    environment:
+      # Optional: Override environment variables here if needed
+      # POLL_INTERVAL_SECONDS: 60
+      # MAX_RETRIES: 5
+      - CURSOR_FILE=/app/data/last_execution_id.txt
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
